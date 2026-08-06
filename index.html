@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Generador interactivo de paletas de colores con armonías, códigos HEX y RGB."
+    >
+
+    <title>Neon Palette Generator</title>
+
+    <link
+        rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>"
+    >
+
+    <!-- ICONOS DE FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+                    FONDO DECORATIVO
+    ========================================== -->
+
+    <div class="background-effects" aria-hidden="true">
+
+        <div class="background-blob blob-one"></div>
+
+        <div class="background-blob blob-two"></div>
+
+        <div class="background-grid"></div>
+
+    </div>
+
+
+    <!-- =========================================
+                        HEADER
+    ========================================== -->
+
+    <header class="app-header">
+
+        <a href="#" class="brand">
+
+            <span class="brand-icon">
+                <i class="fa-solid fa-palette"></i>
+            </span>
+
+            <span class="brand-text">
+
+                <strong>NEON</strong>
+
+                <small>PALETTE LAB</small>
+
+            </span>
+
+        </a>
+
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                class="header-button"
+                id="exportCssButton"
+            >
+                <i class="fa-solid fa-code"></i>
+
+                <span>Exportar CSS</span>
+            </button>
+
+
+            <button
+                type="button"
+                class="header-button"
+                id="downloadImageButton"
+            >
+                <i class="fa-solid fa-image"></i>
+
+                <span>Descargar imagen</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="app-main">
+
+        <!-- =========================================
+                    PRESENTACIÓN Y CONTROLES
+        ========================================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-copy">
+
+                <p class="hero-label">
+                    GENERADOR DE COLOR
+                </p>
+
+                <h1>
+                    Crea paletas que
+                    <span>gritan.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Genera combinaciones armoniosas, bloquea tus colores
+                    favoritos y copia sus códigos con un clic.
+                </p>
+
+            </div>
+
+
+            <div class="control-panel">
+
+                <div class="harmony-control">
+
+                    <label for="harmonySelect">
+                        Armonía de color
+                    </label>
+
+                    <div class="select-wrapper">
+
+                        <select id="harmonySelect">
+
+                            <option value="random">
+                                Aleatoria
+                            </option>
+
+                            <option value="analogous">
+                                Análoga
+                            </option>
+
+                            <option value="complementary">
+                                Complementaria
+                            </option>
+
+                            <option value="triadic">
+                                Tríada
+                            </option>
+
+                            <option value="monochromatic">
+                                Monocromática
+                            </option>
+
+                            <option value="split">
+                                Complementaria dividida
+                            </option>
+
+                        </select>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="generate-button"
+                    id="generateButton"
+                >
+
+                    <span class="generate-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </span>
+
+                    <span>
+                        Generar paleta
+                    </span>
+
+                    <kbd>ESPACIO</kbd>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+                        PALETA
+        ========================================== -->
+
+        <section
+            class="palette-section"
+            aria-label="Paleta de colores generada"
+        >
+
+            <div class="palette-grid" id="paletteGrid">
+
+                <!-- JAVASCRIPT GENERA AQUÍ LAS CINCO BARRAS -->
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+                    PANEL DE INFORMACIÓN
+        ========================================== -->
+
+        <section class="information-panel">
+
+            <article class="info-card">
+
+                <span class="info-card-icon">
+                    <i class="fa-solid fa-keyboard"></i>
+                </span>
+
+                <div>
+
+                    <h2>Genera rápido</h2>
+
+                    <p>
+                        Presiona la barra espaciadora para crear
+                        una combinación nueva.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="info-card">
+
+                <span class="info-card-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+
+                <div>
+
+                    <h2>Bloquea colores</h2>
+
+                    <p>
+                        Conserva cualquier tono mientras los demás
+                        cambian automáticamente.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="info-card">
+
+                <span class="info-card-icon">
+                    <i class="fa-regular fa-copy"></i>
+                </span>
+
+                <div>
+
+                    <h2>Copia con un clic</h2>
+
+                    <p>
+                        Pulsa un código HEX o RGB para copiarlo
+                        al portapapeles.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+                    MODAL EXPORTAR CSS
+    ========================================== -->
+
+    <div
+        class="modal"
+        id="cssModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal-backdrop"
+            data-close-modal
+        ></div>
+
+        <section
+            class="modal-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cssModalTitle"
+        >
+
+            <header class="modal-header">
+
+                <div>
+
+                    <p class="modal-label">
+                        EXPORTAR PALETA
+                    </p>
+
+                    <h2 id="cssModalTitle">
+                        Variables CSS
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    data-close-modal
+                    aria-label="Cerrar modal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </header>
+
+
+            <div class="css-preview">
+
+                <pre id="cssOutput"></pre>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="copy-css-button"
+                id="copyCssButton"
+            >
+                <i class="fa-regular fa-copy"></i>
+
+                Copiar CSS
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================================
+                    TOAST DE NOTIFICACIÓN
+    ========================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    >
+
+        <span class="toast-icon">
+            <i class="fa-solid fa-check"></i>
+        </span>
+
+        <div>
+
+            <strong id="toastTitle">
+                ¡Copiado!
+            </strong>
+
+            <p id="toastMessage">
+                El color fue copiado al portapapeles.
+            </p>
+
+        </div>
+
+    </div>
+
+
+        <!-- =========================================
+                    FOOTER
+========================================== -->
+
+<footer class="app-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <span class="footer-logo">
+                <i class="fa-solid fa-palette"></i>
+            </span>
+
+            <div>
+                <strong>Neon Palette Lab</strong>
+
+                <p>
+                    Generador interactivo de paletas de colores.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="#" id="footerGenerateButton">
+                Generar nueva
+            </a>
+
+            <button
+                type="button"
+                id="footerExportButton"
+            >
+                Exportar CSS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Neon Palette Lab
+        </p>
+
+        <a
+            href="https://davidfloresweb.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="watermark"
+        >
+            Diseñado y desarrollado por
+            <strong>David Flores</strong>
+        </a>
+
+    </div>
+
+</footer>
+       
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
